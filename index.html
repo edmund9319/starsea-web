@@ -5,10 +5,10 @@
 		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
 		<title>星海之光</title>
 		<meta name="author" content="ALTRIVO GLOBAL">
-		<meta property="og:title" content="星海之光 · ALTRIVO GLOBAL">
+		<meta property="og:title" content="星海之光">
 		<meta property="og:site_name" content="ALTRIVO GAMES">
 		<meta name="copyright" content="© 2026 ALTRIVO GLOBAL. All rights reserved.">
-		<script>(function(){var T="星海之光 · ALTRIVO GLOBAL";function fix(){if(document.title!==T)document.title=T;}document.addEventListener("DOMContentLoaded",function(){var t=document.querySelector("title");if(t)new MutationObserver(fix).observe(t,{childList:true,characterData:true,subtree:true});});setInterval(fix,2000);})();</script>
+		<script>(function(){var T="星海之光";function fix(){if(document.title!==T)document.title=T;}document.addEventListener("DOMContentLoaded",function(){var t=document.querySelector("title");if(t)new MutationObserver(fix).observe(t,{childList:true,characterData:true,subtree:true});});setInterval(fix,2000);})();</script>
 		<style>
 html, body, #canvas {
 	margin: 0;
@@ -107,7 +107,7 @@ body {
 	</head>
 	<body>
 		<div id="brand-intro" style="position:fixed;inset:0;z-index:99;background:#000;transition:opacity .4s ease"><video id="brand-vid" muted playsinline webkit-playsinline autoplay preload="auto" style="width:100%;height:100%;object-fit:contain;display:block;background:#000"></video></div>
-		<script>(function(){var b=document.getElementById("brand-intro"),v=document.getElementById("brand-vid");v.src=(innerHeight>=innerWidth?"altrivo_splash_p.mp4":"altrivo_splash_l.mp4")+"?v=1220";var seen=false;try{seen=localStorage.getItem("altrivo_splash_seen")==="1";localStorage.setItem("altrivo_splash_seen","1");}catch(e){}var gone=false;function end(){if(gone)return;gone=true;b.style.opacity="0";setTimeout(function(){b.remove();},450);}v.addEventListener("ended",end);v.addEventListener("playing",function(){setTimeout(end,4300);},{once:true});v.addEventListener("error",end);setTimeout(end,9000);b.addEventListener("pointerdown",function(e){e.stopPropagation();if(seen&&v.currentTime>1.5&&v.currentTime<3.4){v.currentTime=3.4;}});var p=v.play();if(p&&p.catch)p.catch(function(){setTimeout(end,600);});})();</script>
+		<script>(function(){var b=document.getElementById("brand-intro"),v=document.getElementById("brand-vid");var seen=false;try{seen=localStorage.getItem("altrivo_splash_seen")==="1";localStorage.setItem("altrivo_splash_seen","1");}catch(e){}var gone=false;var vu=(innerHeight>=innerWidth?"altrivo_splash_p.mp4":"altrivo_splash_l.mp4")+"?v=1220";try{fetch(vu).then(function(r){return r.blob();}).then(function(bl){if(gone)return;v.src=URL.createObjectURL(bl);var q=v.play();if(q&&q.catch)q.catch(function(){setTimeout(end,600);});}).catch(function(){end();});}catch(e){v.src=vu;}function end(){if(gone)return;gone=true;b.style.opacity="0";setTimeout(function(){b.remove();},450);}v.addEventListener("ended",end);v.addEventListener("playing",function(){setTimeout(end,4300);},{once:true});v.addEventListener("error",end);setTimeout(end,9000);b.addEventListener("pointerdown",function(e){e.stopPropagation();if(seen&&v.currentTime>1.5&&v.currentTime<3.4){v.currentTime=3.4;}});})();</script>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
 		</canvas>
