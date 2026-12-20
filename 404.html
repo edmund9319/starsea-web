@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星海之光 · 已搬到新网址</title>
+<link rel="canonical" href="https://games.altrivo.com.my/xinghai/">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0c1030;color:#fff;font:17px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+.box{max-width:420px;width:100%}
+h1{font-size:26px;margin:0 0 10px}
+.url{margin:18px 0 10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:18px;word-break:break-all;user-select:all}
+button,a.go{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border:0;border-radius:30px;font-size:18px;font-weight:bold;text-decoration:none;cursor:pointer}
+button{background:#fff;color:#1e1e1e}
+a.go{background:#c8dc5a;color:#1e1e1e}
+.tip{margin-top:16px;font-size:14px;opacity:.8}
+#cd{color:#c8dc5a;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>《星海之光》搬家啦</h1>
+<div>游戏已经搬到新网址，以后请用这个网址玩：</div>
+<div class="url" id="u">https://games.altrivo.com.my/xinghai/</div>
+<button id="cp" type="button">复制新网址</button>
+<a class="go" href="https://games.altrivo.com.my/xinghai/">马上进入新网址</a>
+<div class="tip"><span id="cd">8</span> 秒后自动跳到新网址。<br>绑定过邮箱的玩家，到新网址后在「设置 → 账号」用邮箱登录，进度就会回来。<br>加过手机桌面图标的，请到新网址重新加一次。</div>
+</div>
+<script>
+var U="https://games.altrivo.com.my/xinghai/";
+document.getElementById("cp").onclick=function(){var b=this;function ok(){b.textContent="已复制 ✓";}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(U).then(ok,function(){fb();});}else{fb();}
+function fb(){var t=document.createElement("textarea");t.value=U;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(t);}};
+var n=8,stop=false;document.getElementById("cp").addEventListener("click",function(){n=Math.max(n,6);});
+setInterval(function(){if(stop)return;n--;document.getElementById("cd").textContent=Math.max(n,0);if(n<=0){stop=true;location.replace(U);}},1000);
+</script>
+<noscript><meta http-equiv="refresh" content="8; url=https://games.altrivo.com.my/xinghai/"></noscript>
+</body>
+</html>

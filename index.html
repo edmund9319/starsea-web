@@ -1,235 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
-	<head>
-		<meta charset="utf-8">
-		<meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0">
-		<title>星海之光</title>
-		<meta name="author" content="ALTRIVO GLOBAL">
-		<meta property="og:title" content="星海之光">
-		<meta property="og:site_name" content="ALTRIVO GAMES">
-		<meta name="copyright" content="© 2026 ALTRIVO GLOBAL. All rights reserved.">
-		<script>(function(){var T="星海之光";function fix(){if(document.title!==T)document.title=T;}document.addEventListener("DOMContentLoaded",function(){var t=document.querySelector("title");if(t)new MutationObserver(fix).observe(t,{childList:true,characterData:true,subtree:true});});setInterval(fix,2000);})();</script>
-		<style>
-html, body, #canvas {
-	margin: 0;
-	padding: 0;
-	border: 0;
-}
-
-body {
-	color: white;
-	background-color: black;
-	overflow: hidden;
-	touch-action: none;
-}
-
-#canvas {
-	display: block;
-}
-
-#canvas:focus {
-	outline: none;
-}
-
-#status, #status-splash, #status-progress {
-	position: absolute;
-	left: 0;
-	right: 0;
-}
-
-#status, #status-splash {
-	top: 0;
-	bottom: 0;
-}
-
-#status {
-	background-color: #121a1f;
-	display: flex;
-	flex-direction: column;
-	justify-content: center;
-	align-items: center;
-	visibility: hidden;
-}
-
-#status-splash {
-	max-height: 100%;
-	max-width: 100%;
-	margin: auto;
-}
-
-#status-splash.show-image--false {
-	display: none;
-}
-
-#status-splash.fullsize--true {
-	height: 100%;
-	width: 100%;
-	object-fit: contain;
-}
-
-#status-splash.use-filter--false {
-	image-rendering: pixelated;
-}
-
-#status-progress, #status-notice {
-	display: none;
-}
-
-#status-progress {
-	bottom: 10%;
-	width: 50%;
-	margin: 0 auto;
-}
-
-#status-notice {
-	background-color: #5b3943;
-	border-radius: 0.5rem;
-	border: 1px solid #9b3943;
-	color: #e0e0e0;
-	font-family: 'Noto Sans', 'Droid Sans', Arial, sans-serif;
-	line-height: 1.3;
-	margin: 0 2rem;
-	overflow: hidden;
-	padding: 1rem;
-	text-align: center;
-	z-index: 1;
-}
-		</style>
-		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
-<link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<meta name="apple-mobile-web-app-title" content="星海之光">
-<meta name="application-name" content="星海之光">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<link rel="manifest" href="manifest.webmanifest">
-
-	</head>
-	<body>
-		<div id="brand-intro" style="position:fixed;inset:0;z-index:99;background:#000;transition:opacity .4s ease"><video id="brand-vid" muted playsinline webkit-playsinline autoplay preload="auto" style="width:100%;height:100%;object-fit:contain;display:block;background:#000"></video></div>
-		<script>(function(){var b=document.getElementById("brand-intro"),v=document.getElementById("brand-vid");var seen=false;try{seen=localStorage.getItem("altrivo_splash_seen")==="1";localStorage.setItem("altrivo_splash_seen","1");}catch(e){}var gone=false;var vu=(innerHeight>=innerWidth?"altrivo_splash_p.mp4":"altrivo_splash_l.mp4")+"?v=1220";try{fetch(vu).then(function(r){return r.blob();}).then(function(bl){if(gone)return;v.src=URL.createObjectURL(bl);var q=v.play();if(q&&q.catch)q.catch(function(){setTimeout(end,600);});}).catch(function(){end();});}catch(e){v.src=vu;}function end(){if(gone)return;gone=true;window.lyLogoGone=true;if(window.lyLogoEnd)window.lyLogoEnd();b.style.opacity="0";setTimeout(function(){b.remove();},450);}v.addEventListener("ended",end);v.addEventListener("playing",function(){setTimeout(end,4300);},{once:true});v.addEventListener("error",end);setTimeout(end,9000);b.addEventListener("pointerdown",function(e){e.stopPropagation();if(window.lyPrime)window.lyPrime();if(seen&&v.currentTime>1.5&&v.currentTime<3.4){v.currentTime=3.4;}});})();</script>
-		<canvas id="canvas">
-			Your browser does not support the canvas tag.
-		</canvas>
-
-		<noscript>
-			Your browser does not support JavaScript.
-		</noscript>
-
-		<div id="status">
-			<img id="status-splash" class="show-image--true fullsize--true use-filter--true" src="loading_art.jpg?v=1219" alt=""><style>#status{background-color:#0c1030!important}@media (orientation:portrait){#status-splash{object-fit:cover!important}}</style>
-			<progress id="status-progress"></progress>
-			<div id="status-notice"></div>
-			<div id="brand-foot" style="position:absolute;left:0;right:0;bottom:10px;text-align:center;font:12px sans-serif;color:rgba(255,255,255,.75);pointer-events:none">© 2026 ALTRIVO GLOBAL. All rights reserved.</div>
-		</div>
-
-		<script id="lanyu-ver">(function(){var V="adbab9b858",N=4,L=143817116;var of=window.fetch.bind(window);var old=null;try{old=localStorage.getItem("lanyu_v");}catch(e){}var upd=old!==V,got=0,lab=null,bgm=null,done=false;window.lyStopBgm=function(){done=true;try{clearInterval(window.lyFi);}catch(e){}if(!bgm)return;var a=bgm;var n=0;var t=setInterval(function(){n++;try{a.volume=Math.max(0,a.volume-0.1);}catch(e){}if(n>=5||a.volume<=0.01){try{a.pause();a.currentTime=0;a.src="";}catch(e){}clearInterval(t);}},120);};function show(){if(!lab){var st=document.getElementById("status");if(!st)return;lab=document.createElement("div");lab.style.cssText="position:absolute;left:0;right:0;bottom:12%;text-align:center;color:#fff;font:bold 17px sans-serif;text-shadow:0 1px 4px #000;line-height:1.7;pointer-events:none";st.appendChild(lab);}var pc=Math.min(100,Math.floor(got*100/L));var pb=document.getElementById("status-progress");if(pb){pb.style.visibility="hidden";}lab.innerHTML=(upd?("正在更新下载 "+(got/1048576).toFixed(1)+" / "+(L/1048576).toFixed(1)+" MB（"+pc+"%）"):("加载中 "+pc+"%"))+"<div style=\"margin:8px auto 0;width:62%;height:10px;border-radius:5px;background:rgba(255,255,255,.35);overflow:hidden\"><div style=\"height:100%;width:"+pc+"%;background:#c8dc5a\"></div></div>"+(playing?"":"<br><span style='font-size:13px;font-weight:normal;opacity:.8'>点一下屏幕，边等边听音乐</span>");}/* 老板 12-20 晚：logo 画面没声音，logo 一换到等待画面马上出音乐（浏览器不让自动出声时，点一下屏幕就出） */var playing=false;function mk(){if(!bgm){bgm=new Audio("loading_bgm.mp3?v="+V);bgm.loop=true;bgm.volume=0;}}function start(){if(done||playing)return;try{mk();playing=true;var q=bgm.play();if(q&&q.catch)q.catch(function(){playing=false;show();});var fv=0;clearInterval(window.lyFi);window.lyFi=setInterval(function(){fv=Math.min(0.35,fv+0.02);if(bgm&&!done)bgm.volume=fv;if(fv>=0.35||done)clearInterval(window.lyFi);},90);}catch(e){playing=false;}show();}window.lyPrime=function(){if(done||playing)return;try{mk();var q=bgm.play();if(q&&q.then)q.then(function(){if(!window.lyLogoGone&&!playing)bgm.pause();}).catch(function(){});}catch(e){}};window.lyLogoEnd=function(){window.lyLogoGone=true;start();};if(window.lyLogoGone)start();document.addEventListener("pointerdown",function(){if(!playing)start();});function rl(){try{if(!sessionStorage.getItem("lanyu_rl"+V)){sessionStorage.setItem("lanyu_rl"+V,"1");location.replace(location.pathname+"?r="+Date.now());return new Promise(function(){});}}catch(e){}return null;}function part(s,i){return of(s.replace(/index\.pck$/,"pck/"+V+"/index.pck")+"."+i+"?v="+V).then(function(r){if(!r.ok)throw new Error("pck "+r.status);var rd=r.body&&r.body.getReader?r.body.getReader():null;if(!rd)return r.arrayBuffer().then(function(b){got+=b.byteLength;show();return b;});var cs=[];function pump(){return rd.read().then(function(x){if(x.done){var n=0;cs.forEach(function(c){n+=c.length;});var u=new Uint8Array(n),k=0;cs.forEach(function(c){u.set(c,k);k+=c.length;});return u.buffer;}cs.push(x.value);got+=x.value.length;show();return pump();});}return pump();});}window.fetch=function(u,o){var s=typeof u==="string"?u:"";if(/index\.wasm$/.test(s)){return of(s+"?v="+V,o);}if(/index\.pck$/.test(s)){show();var ps=[];for(var i=0;i<N;i++){ps.push(part(s,i));}return Promise.all(ps).catch(function(e){var w=rl();if(w)return w;throw e;}).then(function(bs){var tt=0;bs.forEach(function(b){tt+=b.byteLength;});if(tt!==L){var w=rl();if(w)return w;}done=true;try{localStorage.setItem("lanyu_v",V);}catch(e){}if(lab)lab.innerHTML="正在进入游戏……";window.lyStopBgm();var u8=new Uint8Array(L),k=0;bs.forEach(function(b){u8.set(new Uint8Array(b),k);k+=b.byteLength;});return new Response(u8,{status:200,headers:{"Content-Type":"application/octet-stream","Content-Length":String(L)}});});}return of(u,o);};})();</script>
-		<script src="index.js?v=adbab9b858"></script>
-		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":true,"fileSizes":{"index.pck":143817116,"index.wasm":39514754},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
-const GODOT_THREADS_ENABLED = false;
-const engine = new Engine(GODOT_CONFIG);
-
-(function () {
-	const statusOverlay = document.getElementById('status');
-	const statusProgress = document.getElementById('status-progress');
-	const statusNotice = document.getElementById('status-notice');
-
-	let initializing = true;
-	let statusMode = '';
-
-	function setStatusMode(mode) {
-		if (statusMode === mode || !initializing) {
-			return;
-		}
-		if (mode === 'hidden') {
-			statusOverlay.remove();
-			initializing = false;
-			return;
-		}
-		statusOverlay.style.visibility = 'visible';
-		statusProgress.style.display = mode === 'progress' ? 'block' : 'none';
-		statusNotice.style.display = mode === 'notice' ? 'block' : 'none';
-		statusMode = mode;
-	}
-
-	function setStatusNotice(text) {
-		while (statusNotice.lastChild) {
-			statusNotice.removeChild(statusNotice.lastChild);
-		}
-		const lines = text.split('\n');
-		lines.forEach((line) => {
-			statusNotice.appendChild(document.createTextNode(line));
-			statusNotice.appendChild(document.createElement('br'));
-		});
-	}
-
-	function displayFailureNotice(err) {
-		console.error(err);
-		if (err instanceof Error) {
-			setStatusNotice(err.message);
-		} else if (typeof err === 'string') {
-			setStatusNotice(err);
-		} else {
-			setStatusNotice('An unknown error occurred.');
-		}
-		setStatusMode('notice');
-		initializing = false;
-	}
-
-	const missing = Engine.getMissingFeatures({
-		threads: GODOT_THREADS_ENABLED,
-	});
-
-	if (missing.length !== 0) {
-		if (GODOT_CONFIG['serviceWorker'] && GODOT_CONFIG['ensureCrossOriginIsolationHeaders'] && 'serviceWorker' in navigator) {
-			let serviceWorkerRegistrationPromise;
-			try {
-				serviceWorkerRegistrationPromise = navigator.serviceWorker.getRegistration();
-			} catch (err) {
-				serviceWorkerRegistrationPromise = Promise.reject(new Error('Service worker registration failed.'));
-			}
-			// There's a chance that installing the service worker would fix the issue
-			Promise.race([
-				serviceWorkerRegistrationPromise.then((registration) => {
-					if (registration != null) {
-						return Promise.reject(new Error('Service worker already exists.'));
-					}
-					return registration;
-				}).then(() => engine.installServiceWorker()),
-				// For some reason, `getRegistration()` can stall
-				new Promise((resolve) => {
-					setTimeout(() => resolve(), 2000);
-				}),
-			]).then(() => {
-				// Reload if there was no error.
-				window.location.reload();
-			}).catch((err) => {
-				console.error('Error while registering service worker:', err);
-			});
-		} else {
-			// Display the message as usual
-			const missingMsg = 'Error\nThe following features required to run Godot projects on the Web are missing:\n';
-			displayFailureNotice(missingMsg + missing.join('\n'));
-		}
-	} else {
-		setStatusMode('progress');
-		engine.startGame({
-			'onProgress': function (current, total) {
-				if (current > 0 && total > 0) {
-					statusProgress.value = current;
-					statusProgress.max = total;
-				} else {
-					statusProgress.removeAttribute('value');
-					statusProgress.removeAttribute('max');
-				}
-			},
-		}).then(() => {
-			setStatusMode('hidden');
-		}, displayFailureNotice);
-	}
-}());
-		</script>
-	</body>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星海之光 · 已搬到新网址</title>
+<link rel="canonical" href="https://games.altrivo.com.my/xinghai/">
+<style>
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0c1030;color:#fff;font:17px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif;text-align:center;padding:20px;box-sizing:border-box}
+.box{max-width:420px;width:100%}
+h1{font-size:26px;margin:0 0 10px}
+.url{margin:18px 0 10px;padding:12px;border-radius:12px;background:rgba(255,255,255,.12);font-size:18px;word-break:break-all;user-select:all}
+button,a.go{display:block;width:100%;box-sizing:border-box;margin-top:12px;padding:14px;border:0;border-radius:30px;font-size:18px;font-weight:bold;text-decoration:none;cursor:pointer}
+button{background:#fff;color:#1e1e1e}
+a.go{background:#c8dc5a;color:#1e1e1e}
+.tip{margin-top:16px;font-size:14px;opacity:.8}
+#cd{color:#c8dc5a;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>《星海之光》搬家啦</h1>
+<div>游戏已经搬到新网址，以后请用这个网址玩：</div>
+<div class="url" id="u">https://games.altrivo.com.my/xinghai/</div>
+<button id="cp" type="button">复制新网址</button>
+<a class="go" href="https://games.altrivo.com.my/xinghai/">马上进入新网址</a>
+<div class="tip"><span id="cd">8</span> 秒后自动跳到新网址。<br>绑定过邮箱的玩家，到新网址后在「设置 → 账号」用邮箱登录，进度就会回来。<br>加过手机桌面图标的，请到新网址重新加一次。</div>
+</div>
+<script>
+var U="https://games.altrivo.com.my/xinghai/";
+document.getElementById("cp").onclick=function(){var b=this;function ok(){b.textContent="已复制 ✓";}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(U).then(ok,function(){fb();});}else{fb();}
+function fb(){var t=document.createElement("textarea");t.value=U;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(t);}};
+var n=8,stop=false;document.getElementById("cp").addEventListener("click",function(){n=Math.max(n,6);});
+setInterval(function(){if(stop)return;n--;document.getElementById("cd").textContent=Math.max(n,0);if(n<=0){stop=true;location.replace(U);}},1000);
+</script>
+<noscript><meta http-equiv="refresh" content="8; url=https://games.altrivo.com.my/xinghai/"></noscript>
+</body>
 </html>
-
